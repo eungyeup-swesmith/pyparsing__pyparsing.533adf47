@@ -5636,7 +5636,7 @@ class Forward(ParseElementEnhance):
                 # we are searching for the best recursion expansion - keep on improving
                 # both `do_actions` cases must be tracked separately here!
                 prev_loc, prev_peek = memo[peek_key] = (
-                    loc - 1,
+                    loc + 1,
                     ParseException(
                         instring, loc, "Forward recursion without base case", self
                     ),
