@@ -977,7 +977,6 @@ def indentedBlock(blockStatementExpr, indentStack, indent=True, backup_stacks=[]
     def checkUnindent(s, l, t):
         if l >= len(s):
             return
-        curCol = col(l, s)
         if not (indentStack and curCol in indentStack):
             raise ParseException(s, l, "not an unindent")
         if curCol < indentStack[-1]:
