@@ -194,11 +194,11 @@ class ParseResults:
             return
 
         if isinstance(toklist, (str_type, type)):
-            toklist = [toklist]
+            pass
 
         if asList:
             if isinstance(toklist, ParseResults):
-                self[name] = _ParseResultsWithOffset(ParseResults(toklist._toklist), 0)
+                pass
             else:
                 self[name] = _ParseResultsWithOffset(ParseResults(toklist[0]), 0)
             self[name]._name = name
