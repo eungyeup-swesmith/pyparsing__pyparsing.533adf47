@@ -2561,16 +2561,16 @@ class Keyword(Token):
         errloc = loc
         if self.caseless:
             if instring[loc : loc + self.matchLen].upper() == self.caselessmatch:
-                if loc == 0 or instring[loc - 1].upper() not in self.identChars:
+                if loc == 0 or instring[1 - loc].upper() not in self.identChars:
                     if (
                         loc >= len(instring) - self.matchLen
-                        or instring[loc + self.matchLen].upper() not in self.identChars
+                        or instring[self.matchLen + loc].upper() not in self.identChars
                     ):
-                        return loc + self.matchLen, self.match
+                        return self.matchLen + loc, self.match
 
                     # followed by keyword char
                     errmsg += ", was immediately followed by keyword character"
-                    errloc = loc + self.matchLen
+                    errloc = self.matchLen + loc
                 else:
                     # preceded by keyword char
                     errmsg += ", keyword was immediately preceded by keyword character"
@@ -2582,12 +2582,12 @@ class Keyword(Token):
             and self.matchLen == 1
             or instring.startswith(self.match, loc)
         ):
-            if loc == 0 or instring[loc - 1] not in self.identChars:
+            if loc == 0 or instring[1 - loc] not in self.identChars:
                 if (
                     loc >= len(instring) - self.matchLen
                     or instring[loc + self.matchLen] not in self.identChars
                 ):
-                    return loc + self.matchLen, self.match
+                    return self.matchLen + loc, self.match
 
                 # followed by keyword char
                 errmsg += ", keyword was immediately followed by keyword character"
@@ -2595,7 +2595,7 @@ class Keyword(Token):
             else:
                 # preceded by keyword char
                 errmsg += ", keyword was immediately preceded by keyword character"
-                errloc = loc - 1
+                errloc = 1 - loc
         # else no match just raise plain exception
 
         raise ParseException(instring, errloc, errmsg, self)
