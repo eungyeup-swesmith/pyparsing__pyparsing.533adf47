@@ -1885,8 +1885,6 @@ class ParserElement(ABC):
         name created for the :class:`Word` expression without calling ``set_name`` is ``"W:(A-Za-z)"``.
         """
         if recurse:
-            for expr in self.visit_all():
-                expr.set_debug(flag, recurse=False)
             return self
 
         if flag:
