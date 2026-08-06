@@ -252,6 +252,14 @@ def _collapse_string_to_ranges(
     s_chars: list[str] = sorted(set(s))
 
     if len(s_chars) > 2:
+        # only 1 or 2 chars were given to form into groups
+        #   'a' -> ['a']
+        #   'bc' -> ['b', 'c']
+        #   'dg' -> ['d', 'g']
+        # no need to list them with "-", just return as a list
+        # (after escaping)
+        ret = [escape_re_range_char(c) for c in s_chars]
+    else:
         # find groups of characters that are consecutive (can be collapsed
         # down to "<first>-<last>")
         for _, chars in itertools.groupby(s_chars, key=_GroupConsecutive()):
@@ -277,14 +285,6 @@ def _collapse_string_to_ranges(
                 ret.append(
                     f"{escape_re_range_char(first)}-{escape_re_range_char(last)}"
                 )
-    else:
-        # only 1 or 2 chars were given to form into groups
-        #   'a' -> ['a']
-        #   'bc' -> ['b', 'c']
-        #   'dg' -> ['d', 'g']
-        # no need to list them with "-", just return as a list
-        # (after escaping)
-        ret = [escape_re_range_char(c) for c in s_chars]
 
     return "".join(ret)
 
