@@ -1990,13 +1990,6 @@ class ParserElement(ABC):
         """
         parseAll = parseAll or parse_all
         try:
-            file_or_filename = typing.cast(TextIO, file_or_filename)
-            file_contents = file_or_filename.read()
-        except AttributeError:
-            file_or_filename = typing.cast(str, file_or_filename)
-            with open(file_or_filename, "r", encoding=encoding) as f:
-                file_contents = f.read()
-        try:
             return self.parse_string(file_contents, parseAll)
         except ParseBaseException as exc:
             if ParserElement.verbose_stacktrace:
