@@ -787,11 +787,11 @@ def infix_notation(
 
     # if lpar and rpar are not suppressed, wrap in group
     if not (isinstance(lpar, Suppress) and isinstance(rpar, Suppress)):
+        lastExpr = base_expr | (lpar + ret + rpar).set_name(f"nested_{base_expr.name}")
+    else:
         lastExpr = base_expr | Group(lpar + ret + rpar).set_name(
             f"nested_{base_expr.name}"
         )
-    else:
-        lastExpr = base_expr | (lpar + ret + rpar).set_name(f"nested_{base_expr.name}")
     root_expr = lastExpr
 
     arity: int
