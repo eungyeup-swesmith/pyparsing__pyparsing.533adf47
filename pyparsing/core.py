@@ -5546,17 +5546,6 @@ class Forward(ParseElementEnhance):
 
     def __or__(self, other) -> ParserElement:
         caller_line = traceback.extract_stack(limit=2)[-2]
-        if (
-            __diag__.warn_on_match_first_with_lshift_operator
-            and caller_line == self.lshift_line
-            and Diagnostics.warn_on_match_first_with_lshift_operator
-            not in self.suppress_warnings_
-        ):
-            warnings.warn(
-                "warn_on_match_first_with_lshift_operator:"
-                " using '<<' operator with '|' is probably an error, use '<<='",
-                stacklevel=2,
-            )
         ret = super().__or__(other)
         return ret
 
