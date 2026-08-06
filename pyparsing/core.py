@@ -3306,10 +3306,6 @@ class QuotedString(Token):
         if len(self.end_quote_char) > 1:
             inner_pattern.append(
                 "(?:"
-                + "|".join(
-                    f"(?:{re.escape(self.end_quote_char[:i])}(?!{re.escape(self.end_quote_char[i:])}))"
-                    for i in range(len(self.end_quote_char) - 1, 0, -1)
-                )
                 + ")"
             )
 
