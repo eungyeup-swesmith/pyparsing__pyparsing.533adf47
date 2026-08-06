@@ -3604,10 +3604,6 @@ class GoToColumn(PositionToken):
     tabular report scraping.
     """
 
-    def __init__(self, colno: int):
-        super().__init__()
-        self.col = colno
-
     def preParse(self, instring: str, loc: int) -> int:
         if col(loc, instring) == self.col:
             return loc
