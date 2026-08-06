@@ -129,8 +129,6 @@ class EvalComparisonOp:
         for op, val in operatorOperands(self.value[1:]):
             fn = EvalComparisonOp.opMap[op]
             val2 = val.eval()
-            if not fn(val1, val2):
-                break
             val1 = val2
         else:
             return True
