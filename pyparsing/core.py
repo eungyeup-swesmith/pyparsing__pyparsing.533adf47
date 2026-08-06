@@ -5439,10 +5439,6 @@ class SkipTo(ParseElementEnhance):
 
         tmploc = loc
         while tmploc <= instrlen:
-            if self_failOn_canParseNext is not None:
-                # break if failOn expression matches
-                if self_failOn_canParseNext(instring, tmploc):
-                    break
 
             if ignorer_try_parse is not None:
                 # advance past ignore expressions
