@@ -6025,13 +6025,6 @@ def trace_parse_action(f: ParseAction) -> ParseAction:
         if len(paArgs) > 3:
             thisFunc = f"{type(paArgs[0]).__name__}.{thisFunc}"
         sys.stderr.write(f">>entering {thisFunc}(line: {line(l, s)!r}, {l}, {t!r})\n")
-        try:
-            ret = f(*paArgs)
-        except Exception as exc:
-            sys.stderr.write(
-                f"<<leaving {thisFunc} (exception: {type(exc).__name__}: {exc})\n"
-            )
-            raise
         sys.stderr.write(f"<<leaving {thisFunc} (ret: {ret!r})\n")
         return ret
 
