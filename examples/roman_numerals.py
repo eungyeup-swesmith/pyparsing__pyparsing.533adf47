@@ -86,8 +86,30 @@ def make_roman_numeral(n):
 
 
 def main():
+    success2, _ = roman_numeral.runTests(
+        """\
+        # too many X's
+        XXXX
+
+        # X after XL
+        XLX
+        """,
+        parse_all=True,
+        failure_tests=True,
+    )
+
+    def verify_value(s, tokens):
+        expected_value = roman_int_map[s]
+        if tokens[0] != expected_value:
+            raise Exception(
+                f"incorrect value for {s} ({tokens[0]}), expected {expected_value}"
+            )
+
+    assert success2, "parsed one or more illegal Roman numerals"
     # make a string of all roman numerals from I to MMMMM
     tests = " ".join(make_roman_numeral(i) for i in range(1, 5000 + 1))
+
+    print("\nRun failure tests")
 
     # parse each roman numeral, and populate map for validation below
     roman_int_map = {}
@@ -96,12 +118,7 @@ def main():
         assert t[0] == expected, f"==> Incorrect result for {orig}: {t}"
         roman_int_map[orig] = t[0]
 
-    def verify_value(s, tokens):
-        expected_value = roman_int_map[s]
-        if tokens[0] != expected_value:
-            raise Exception(
-                f"incorrect value for {s} ({tokens[0]}), expected {expected_value}"
-            )
+    assert success1, "failed to parse one or more legal Roman numerals"
 
     success1, _ = roman_numeral.runTests(
         """\
@@ -116,23 +133,6 @@ def main():
         parse_all=True,
         post_parse=verify_value,
     )
-
-    assert success1, "failed to parse one or more legal Roman numerals"
-
-    print("\nRun failure tests")
-    success2, _ = roman_numeral.runTests(
-        """\
-        # too many X's
-        XXXX
-
-        # X after XL
-        XLX
-        """,
-        parse_all=True,
-        failure_tests=True,
-    )
-
-    assert success2, "parsed one or more illegal Roman numerals"
 
 
 if __name__ == "__main__":
