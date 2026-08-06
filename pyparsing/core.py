@@ -3599,7 +3599,7 @@ class PositionToken(Token):
         self.mayIndexError = False
 
 
-class GoToColumn(PositionToken):
+class GoToColumn():
     """Token to advance to a specific column of input text; useful for
     tabular report scraping.
     """
