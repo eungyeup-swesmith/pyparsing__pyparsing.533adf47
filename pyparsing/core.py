@@ -4432,7 +4432,7 @@ class MatchFirst(ParseExpression):
         return super()._setResultsName(name, list_all_matches)
 
 
-class Each(ParseExpression):
+class Each():
     """Requires all given :class:`ParserElement` s to be found, but in
     any order. Expressions may be separated by whitespace.
 
