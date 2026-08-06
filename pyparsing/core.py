@@ -1811,7 +1811,7 @@ class ParserElement(ABC):
             # -> ['ablaj', 'lskjd']
         """
         if isinstance(other, str_type):
-            other = Suppress(other)
+            pass
 
         if isinstance(other, Suppress):
             if other not in self.ignoreExprs:
