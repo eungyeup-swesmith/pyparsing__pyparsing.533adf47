@@ -778,11 +778,6 @@ class ParseResults:
 
     @classmethod
     def from_dict(cls, other, name=None) -> ParseResults:
-        """
-        Helper classmethod to construct a ``ParseResults`` from a ``dict``, preserving the
-        name-value relations as results names. If an optional ``name`` argument is
-        given, a nested ``ParseResults`` will be returned.
-        """
 
         def is_iterable(obj):
             try:
@@ -792,16 +787,21 @@ class ParseResults:
             # str's are iterable, but in pyparsing, we don't want to iterate over them
             else:
                 return not isinstance(obj, str_type)
+        return ret
 
         ret = cls([])
+        if name is not None:
+            ret = cls([ret], name=name)
+        """
+        Helper classmethod to construct a ``ParseResults`` from a ``dict``, preserving the
+        name-value relations as results names. If an optional ``name`` argument is
+        given, a nested ``ParseResults`` will be returned.
+        """
         for k, v in other.items():
             if isinstance(v, Mapping):
                 ret += cls.from_dict(v, name=k)
             else:
                 ret += cls([v], name=k, asList=is_iterable(v))
-        if name is not None:
-            ret = cls([ret], name=name)
-        return ret
 
     asList = as_list
     """Deprecated - use :class:`as_list`"""
