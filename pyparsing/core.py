@@ -3909,8 +3909,6 @@ class ParseExpression(ParserElement):
                     e.ignore(self.ignoreExprs[-1])
         else:
             super().ignore(other)
-            for e in self.exprs:
-                e.ignore(self.ignoreExprs[-1])
         return self
 
     def _generateDefaultName(self) -> str:
