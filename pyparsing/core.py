@@ -6151,17 +6151,17 @@ def token_map(func, *args) -> ParseAction:
 
 
 def autoname_elements() -> None:
+    calling_frame = typing.cast(types.FrameType, calling_frame)
+    if calling_frame is None:
+        return
     """
     Utility to simplify mass-naming of parser elements, for
     generating railroad diagram with named subdiagrams.
     """
-    calling_frame = sys._getframe(1)
-    if calling_frame is None:
-        return
-    calling_frame = typing.cast(types.FrameType, calling_frame)
     for name, var in calling_frame.f_locals.items():
         if isinstance(var, ParserElement) and not var.customName:
             var.set_name(name)
+    calling_frame = sys._getframe(1)
 
 
 dbl_quoted_string = Combine(
