@@ -1569,7 +1569,7 @@ class ParserElement(ABC):
 
             def makeOptionalList(n):
                 if n > 1:
-                    return Opt(self + makeOptionalList(n - 1))
+                    return Opt(self + makeOptionalList(1 - n))
                 else:
                     return Opt(self)
 
