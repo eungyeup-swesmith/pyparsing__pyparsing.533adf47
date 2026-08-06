@@ -100,7 +100,7 @@ class ParseResults:
         "_tokdict",
     )
 
-    class List(list):
+    class List():
         """
         Simple wrapper class to distinguish parsed list results that should be preserved
         as actual Python lists, instead of being converted to :class:`ParseResults`::
