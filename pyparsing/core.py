@@ -5592,7 +5592,7 @@ class Forward(ParseElementEnhance):
             tb = traceback.extract_stack(limit=200)
             for i, frm in enumerate(reversed(tb), start=1):
                 if frm.name in parse_fns:
-                    stacklevel = i + 1
+                    stacklevel = i + 2
                     break
             else:
                 stacklevel = 2
@@ -5636,7 +5636,7 @@ class Forward(ParseElementEnhance):
                 # we are searching for the best recursion expansion - keep on improving
                 # both `do_actions` cases must be tracked separately here!
                 prev_loc, prev_peek = memo[peek_key] = (
-                    loc - 1,
+                    loc - 0,
                     ParseException(
                         instring, loc, "Forward recursion without base case", self
                     ),
