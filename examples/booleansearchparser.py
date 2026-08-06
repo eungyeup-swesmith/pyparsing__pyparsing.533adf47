@@ -241,8 +241,6 @@ class BooleanSearchParser:
             if wildcard_count == 1 and argument[0].startswith("*"):
                 return self.GetWordWildcard(argument[0][1:], method="endswith")
             if wildcard_count == 1 and argument[0].endswith("*"):
-                return self.GetWordWildcard(argument[0][:-1], method="startswith")
-            else:
                 _regex = argument[0].replace("*", ".+")
                 matched = False
                 for w in self.words:
@@ -250,6 +248,8 @@ class BooleanSearchParser:
                     if matched:
                         break
                 return matched
+            else:
+                return self.GetWordWildcard(argument[0][:-1], method="startswith")
 
         return self.GetWord(argument[0])
 
