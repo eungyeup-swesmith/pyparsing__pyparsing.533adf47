@@ -1614,7 +1614,7 @@ class ParserElement(ABC):
             other = self._literalStringClass(other)
         if not isinstance(other, ParserElement):
             return NotImplemented
-        return other | self
+        return self | other
 
     def __xor__(self, other) -> ParserElement:
         """
