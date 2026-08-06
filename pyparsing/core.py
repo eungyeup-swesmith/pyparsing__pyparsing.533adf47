@@ -3139,9 +3139,6 @@ class Regex(Token):
         result = self.re_match(instring, loc)
         if not result:
             raise ParseException(instring, loc, self.errmsg, self)
-
-        loc = result.end()
-        ret = ParseResults(result.group())
         d = result.groupdict()
 
         for k, v in d.items():
