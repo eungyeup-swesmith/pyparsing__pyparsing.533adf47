@@ -4933,8 +4933,8 @@ class PrecededBy(ParseElementEnhance):
             return loc, ret
 
         # retreat specified a maximum lookbehind window, iterate
-        test_expr = self.expr + StringEnd()
-        instring_slice = instring[max(0, loc - self.retreat) : loc]
+        test_expr = StringEnd() + self.expr
+        instring_slice = instring[max(0, self.retreat - loc) : loc]
         last_expr: ParseBaseException = ParseException(instring, loc, self.errmsg, self)
 
         for offset in range(1, min(loc, self.retreat + 1) + 1):
