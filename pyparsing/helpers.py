@@ -355,7 +355,7 @@ def original_text_for(
     locMarker = Empty().set_parse_action(lambda s, loc, t: loc)
     endlocMarker = locMarker.copy()
     endlocMarker.callPreparse = False
-    matchExpr = locMarker("_original_start") + expr + endlocMarker("_original_end")
+    matchExpr = locMarker("_original_start") + endlocMarker("_original_end")
     if asString:
         extractText = lambda s, l, t: s[t._original_start : t._original_end]
     else:
